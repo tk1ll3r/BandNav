@@ -1,0 +1,17 @@
+{
+  "name": "BandNav",
+  "short_name": "BandNav",
+  "description": "Dẫn đường bằng tiếng Việt cho xe máy và ô tô, xem trước từng lượt rẽ trên Xiaomi Smart Band 10.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf4fa",
+  "theme_color": "#edf4fa",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

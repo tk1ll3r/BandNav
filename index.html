@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi" data-production="1" data-maplibre="vector">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf4fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BandNav">
+  <title>BandNav · Chỉ đường trên cổ tay</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="home" hidden>
+    <div id="map" aria-label="Bản đồ"></div>
+    <div id="offline" hidden><canvas id="streets" aria-label="Sơ đồ tuyến"></canvas>
+      <div id="credit" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="vectorCredit"> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a></span></div>
+    </div>
+    <div id="mapHint" hidden></div>
+    <div id="topbar">
+      <div id="searchbar">
+        <button id="back" class="icon" aria-label="Trở lại" data-icon="search"></button>
+        <input id="q" type="search" placeholder="Bạn muốn đi đâu?" autocomplete="off" enterkeyhint="search" aria-label="Tìm điểm đến">
+        <button id="bandBtn" class="icon" data-icon="watch" aria-label="Quản lý Mi Band"><i id="dot"></i></button>
+      </div>
+      <section id="results" class="surface" hidden></section>
+    </div>
+    <section id="turnPanel" hidden aria-live="polite">
+      <div id="turnIcon"></div>
+      <div><strong id="turnDist"></strong><div id="turnStreet"></div><div id="turnThen"></div></div>
+    </section>
+    <section class="sheet surface" id="sheet">
+      <div id="mapTools">
+        <button id="centerBtn" class="icon" data-icon="locate" aria-label="Về vị trí của tôi"></button>
+      </div>
+      <button class="grip" aria-label="Mở rộng hoặc thu gọn" id="grip"><span></span></button>
+      <div id="idle">
+        <div class="between"><h2 id="idleTitle">Khám phá</h2><button id="savedBtn" class="link" data-icon="bookmark">Đã lưu</button></div>
+        <div id="places"></div>
+        <button id="sample" class="item"><span class="round" data-icon="route"></span><span><b>Thử dẫn đường</b><small>Quanh Hồ Gươm · Tuyến mẫu</small></span><span data-icon="forward"></span></button>
+        <p class="footnote" id="idleHint">Nhấn giữ trên bản đồ để chọn điểm đến.</p>
+      </div>
+      <div id="preview" hidden>
+        <div class="between">
+          <h2 id="destName"></h2>
+          <button id="saveBtn" aria-label="Lưu điểm đến" class="icon" data-icon="bookmark"></button>
+          <button id="cancelBtn" aria-label="Đóng" class="icon" data-icon="close"></button>
+        </div>
+        <div id="routeInfo" aria-live="polite"></div>
+        <div id="modes" class="row">
+          <button class="mode" data-mode="motorbike" data-icon="bike">Xe máy</button>
+          <button class="mode" data-mode="car" data-icon="car">Ô tô</button>
+        </div>
+        <div class="row">
+          <button class="primary" id="startBtn" data-icon="arrow">Bắt đầu</button>
+          <button class="secondary" id="demoBtn" data-icon="play">Chạy thử</button>
+        </div>
+        <button id="retry" class="secondary" hidden>Thử lại</button>
+      </div>
+      <div id="nav" hidden>
+        <div class="between">
+          <div><b id="navRemain"></b><small id="navEta"></small></div>
+          <div id="navSpeed"></div>
+          <button id="muteBtn" aria-label="Tắt tiếng" class="icon" data-icon="volume"></button>
+          <button id="stopBtn" class="danger">Kết thúc</button>
+        </div>
+        <div class="between" id="rideControls">
+          <div id="rideState"></div>
+          <div id="demoTools" hidden>
+            <button id="speedBtn" aria-label="Tăng tốc chạy thử">1×</button>
+            <button id="previewWatch" class="link" data-icon="watch" aria-expanded="false">Xem Band</button>
+          </div>
+        </div>
+        <div id="steps"></div>
+      </div>
+    </section>
+    <aside id="watchPreview" hidden aria-label="Mô phỏng màn hình Band">
+      <div class="watchHead"><b>Mô phỏng Band</b><button class="icon" id="closeWatch" data-icon="close" aria-label="Đóng mô phỏng"></button></div>
+      <canvas id="watchFace" width="424" height="1040" aria-label="Chỉ dẫn trên vòng tay"></canvas>
+      <button id="previewMode" class="secondary wide" data-icon="arrow">Chỉ mũi tên</button>
+    </aside>
+  </main>
+
+  <section id="welcome">
+    <div class="intro">
+      <div class="art" aria-hidden="true"><img src="icons/band.svg" alt="" id="device"></div>
+      <header><div class="brand"><img src="icons/icon.svg" alt="" width="32" height="32">BandNav</div>
+        <button class="skip" id="skip">Bỏ qua<span data-icon="forward"></span></button></header>
+      <div class="setup">
+        <div class="setup-inner">
+          <div class="eyebrow" data-icon="watch">Xiaomi Smart Band 10</div>
+          <h1 id="setupTitle">Chỉ đường<br>ngay trên cổ tay</h1>
+          <p id="setupDescription">Chọn thư mục Mi Fitness để kết nối vòng tay và nhận chỉ dẫn cho từng ngã rẽ.</p>
+          <div id="setupControls">
+            <button class="primary wide" id="pickFolder" data-icon="folder">Chọn thư mục Mi Fitness</button>
+            <button class="secondary wide" id="pickFiles" data-icon="file">Chọn tệp ZIP hoặc log</button>
+            <p class="privacy" data-icon="shield">Dữ liệu chỉ được đọc trên thiết bị này</p>
+            <button id="help" class="link">Cách tìm thư mục Mi Fitness</button>
+          </div>
+          <div id="pairContent" hidden></div>
+          <div id="setupNote" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <input id="folder" type="file" webkitdirectory multiple hidden>
+  <input id="files" type="file" accept=".log,.txt,.json,.zip,.db,application/zip,text/plain" multiple hidden>
+  <dialog id="guide">
+    <div class="between"><h2>Thiết lập Mi Fitness</h2><button class="icon" id="closeGuide" data-icon="close" aria-label="Đóng"></button></div>
+    <ol><li>Mở <b>Tệp</b> trên iPhone, chọn <b>Duyệt</b> rồi <b>Trên iPhone</b>.</li>
+      <li>Chọn thư mục <b>Mi Fitness</b> đã chia sẻ hoặc thư mục chứa bản xuất của bạn.</li>
+      <li>Nếu chỉ thấy tên vòng tay, hãy thử tệp ZIP hoặc log có thông tin ghép đôi. Một số phiên bản Mi Fitness không xuất khóa.</li></ol>
+    <p>BandNav có thể nhận diện mẫu vòng tay từ DataBaserecord.db và bỏ qua cơ sở dữ liệu sức khỏe.</p>
+    <p id="platformHelp"></p>
+    <button id="manualBtn" class="secondary wide">Nhập khóa ghép đôi của tôi</button>
+    <button id="relayHelp" class="link" hidden>Dùng thông báo Mi Fitness khi thiếu khóa</button>
+  </dialog>
+  <dialog id="bandDialog">
+    <div class="between"><h2>Vòng tay của tôi</h2><button data-icon="close" class="icon" id="closeBand" aria-label="Đóng"></button></div>
+    <div class="item"><span class="round" data-icon="watch"></span><span><b id="deviceName">Xiaomi Smart Band 10</b><small id="bandStatus" role="status">Chưa kết nối</small></span></div>
+    <progress id="progress" max="100" value="0" hidden></progress>
+    <small id="latency" hidden></small>
+    <button id="connectBtn" class="primary wide" data-icon="bluetooth">Kết nối</button>
+    <button id="installBtn" class="secondary wide" data-icon="watch" hidden>Cài BandNav lên Band</button>
+    <button id="testBtn" class="secondary wide" data-icon="play" disabled>Gửi thử chỉ dẫn</button>
+    <label class="setting">Chỉ hiện mũi tên trên Band<input type="checkbox" id="arrowOnly"></label>
+    <div id="relayControls" hidden>
+      <label class="setting">Báo rẽ qua Mi Fitness<input type="checkbox" id="relay"></label>
+      <small>Bật thông báo BandNav trong iOS và chuyển tiếp thông báo trong Mi Fitness. Chế độ này ngắt kết nối trực tiếp và chỉ gửi chữ.</small>
+    </div>
+    <button class="link" id="changeBand">Chọn lại thiết bị</button>
+    <button class="link red" id="forget">Quên thiết bị</button>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

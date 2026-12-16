@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-750 0 1710 960" preserveAspectRatio="none" fill="none">
+ <defs>
+  <pattern id="blocks" width="99" height="87" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+   <rect x="0" y="0" width="99" height="87" fill="#ebeff2"/>
+   <path d="M0 0H99V87H0Z" stroke="#fff" stroke-width="7"/>
+   <path d="M34 8v48h30V7m3 64h19V32M19 13v46" stroke="#e5e9ee" stroke-width="12"/>
+  </pattern>
+  <path id="avenues" d="M-10 34l782 984M-30 161l736 918 M-66 289l608 763M-50 437L440 1060M-94 534l436 540M68-60l918 1124M174-87l880 1089M279-94l816 978M455-52l656 735M593-65l589 617M692-52l399 431M851-59l264 256 M-41 880L1082-32M-110 777l1138-908M-49 574l867-674M-23 409L674-91 M-26 316L525-93M-23 202L402-77M-74 131L218-89 M16 1022l1085-916M211 1014l912-739M346 1068l795-646M642 1016l454-417M833 1000l286-201"/>
+  <path id="main" d="M-20 490L681 -30 M-61 988L1001 99 M150-52L575 478Q621 541 650 648L759 990 M420 1035L-51 426M378 991L1051 438 M819-20L592 199Q556 233 492 254L78 373Q-8 391-65 475"/>
+  <path id="way" d="M-20 873L212 686Q233 669 218 650L162 581Q145 560 166 543L539 250Q559 234 577 256L611 299Q627 320 650 301L800 173"/>
+ </defs>
+ <rect x="-750" width="1710" height="960" fill="url(#blocks)"/>
+ <g transform="translate(-950 -50) scale(1.01 1.1)">
+ <use xlink:href="#avenues" stroke="white" stroke-width="8"/>
+ <use xlink:href="#main" stroke="white" stroke-width="16"/>
+ <path d="M300 -20H545L304 196L178 71Z M715 791l179-137 87 103-177 146z" fill="#bcead0"/>
+ </g>
+ <path d="M-765 815C-678 780-685 690-592 727S-479 905-357 855 -209 622-82 599" stroke="#a6d6ff" stroke-width="82"/>
+ <path d="M-750 269L-310 772Q-280 809-240 782L-170 730Q-155 720-142 735L-20 873" stroke="#3486fa" stroke-width="15" stroke-linejoin="round"/>
+ <use xlink:href="#avenues" stroke="white" stroke-width="8"/>
+ <g fill="#bcead0" stroke="#fff" stroke-linejoin="round" stroke-width="5">
+  <path d="m24 178 96-65 82 101-87 73zM-35 730l88-72 100 128-157 132zM426-14h179l-118 93zM829 420l105-85 57 66v92l-76 35zM270 755l100-84 171 214-92 75-79-96-17 12z"/>
+  <path d="m216 338 41-13 35 44-53 41-44-56zm518-202 36-30 44 46-34 37zM30 433l44-33 74 92-43 34z"/>
+ </g>
+ <g fill="#a6d6ff" stroke="#d1e9fb" stroke-width="10">
+  <path d="M696 991Q698 947 736 904C823 823 891 817 975 742V588C867 675 745 703 673 820Q619 915 543 996Z"/>
+  <path d="M-40 299C3 268 64 289 31 336Q10 369-23 362Z"/>
+ </g>
+ <g fill="#c4efd1"><path d="M547 949q57-35 92-111t76-97q-35 31-59 94t-91 136zM975 770C837 876 777 868 760 974h98l-4-56 120-79z"/></g>
+ <use xlink:href="#main" stroke="#e1e7ec" stroke-width="23"/>
+ <use xlink:href="#main" stroke="white" stroke-width="17"/>
+ <g fill="#778699" font-size="15" font-family="Arial,sans-serif" font-weight="500">
+  <text transform="translate(100,395) rotate(-37)">Phan Đình Phùng</text>
+  <text transform="translate(140,725) rotate(52)">Hoàng Diệu</text>
+  <text transform="translate(675,379) rotate(-40)">Trần Quang Khải</text>
+  <text transform="translate(257,74) rotate(51)">Hàng Đào</text>
+  <text transform="translate(650,579) rotate(72)">Lê Thái Tổ</text>
+  <text transform="translate(795,642) rotate(-40)">Tràng Tiền</text>
+  <text transform="translate(54,264) rotate(-38)" fill="#509872" font-size="14">Vườn hoa</text>
+ </g>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <use xlink:href="#way" stroke="white" stroke-width="25"/>
+  <use xlink:href="#way" stroke="#1465eb" stroke-width="15"/>
+  <use xlink:href="#way" stroke="#4092ff" stroke-width="9"/>
+  <path d="m177 610 1-10 9 3m536-66" stroke="white" stroke-width="4"/>
+  <path d="m712 234 11 4-1 11M251 470l11-1-2 11" stroke="white" stroke-width="4"/>
+ </g>
+ <ellipse cx="797" cy="178" rx="22" ry="7" fill="#783445" opacity=".15"/>
+ <path d="M799 174C796 164 765 144 765 119a34 34 0 1 1 68 0c0 25-29 45-34 55" fill="#ff5359" stroke="white" stroke-width="4"/>
+ <circle cx="799" cy="119" r="12" fill="white"/>
+ <g transform="translate(154 733)"><circle r="60" fill="#126af6" opacity=".12"/><circle r="38" fill="#126af6" opacity=".12"/><circle r="21" fill="#126af6" stroke="white" stroke-width="6"/></g>
+</svg>
